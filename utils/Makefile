@@ -7,7 +7,7 @@ LIBS    += -lzfp
 #OPTC += -openmp 
 #OPTC += -g -O0
 
-ALL: makemod makewave extendModel fconv correigen green green3D basop syn2d mat2su ftr1d mutesnap padmodel truncate combine combine_induced reshape_su HomG snap2shot makeR1D pwshift convhomg changevalue extend3D smooth readlog
+ALL: makemod makewave extendModel fconv correigen green green3D basop syn2d mat2su ftr1d mutesnap padmodel truncate combine combine_induced reshape_su HomG snap2shot makeR1D pwshift convhomg changevalue extend3D smooth readlog scatters
 
 SRCM	= \
 		makemod.c  \
@@ -73,7 +73,6 @@ SRCC	= correigen.c \
 		atopkge.c \
 		docpkge.c \
 		getpars.c
-
 
 SRCG	= green.c \
 		H12.c \
@@ -224,7 +223,7 @@ SRCSS   = snap2shot.c \
         wallclock_time.c \
         atopkge.c \
         docpkge.c \
-	name_ext.c \
+		name_ext.c \
         readSnapData3D.c
 
 SRCPW	= pwshift.c \
@@ -234,7 +233,7 @@ SRCPW	= pwshift.c \
 		getpars.c \
 		verbosepkg.c \
 		atopkge.c \
-        	docpkge.c \
+        docpkge.c \
 		readSnapData3D.c 
 
 SRCCH	= convhomg.c \
@@ -244,7 +243,7 @@ SRCCH	= convhomg.c \
 		getpars.c \
 		verbosepkg.c \
 		atopkge.c \
-        	docpkge.c \
+        docpkge.c \
 		readSnapData3D.c 
 
 SRCVL	= changevalue.c \
@@ -252,7 +251,7 @@ SRCVL	= changevalue.c \
 		getpars.c \
 		verbosepkg.c \
 		atopkge.c \
-        	docpkge.c 
+        docpkge.c 
 
 SRCEX	= \
 		extend3D.c  \
@@ -265,7 +264,7 @@ SRCEX	= \
 		docpkge.c \
 		getpars.c
 
-SRCSM    = \
+SRCSM   = \
 		smooth.c \
 		getFileInfo.c  \
 		readData.c \
@@ -282,6 +281,16 @@ SRCL	= readlog.c \
 		atopkge.c \
 		docpkge.c \
 		getpars.c
+
+SRCCG   = \
+    	scatters.c  \
+    	getFileInfo.c \
+    	readData.c \
+    	writeData.c \
+    	verbosepkg.c  \
+    	atopkge.c \
+    	docpkge.c \
+    	getpars.c
 
 OBJM	= $(SRCM:%.c=%.o)
 
@@ -414,7 +423,12 @@ OBJL	= $(SRCL:%.c=%.o)
 readlog: $(OBJL) 
 	$(CC) $(LDFLAGS) $(OPTC) $(CFLAGS) -o readlog $(OBJL) $(LIBS)
 
-install: makemod makewave extendModel fconv correigen green green3D basop syn2d mat2su ftr1d mutesnap padmodel truncate combine combine_induced reshape_su HomG snap2shot makeR1D pwshift convhomg changevalue extend3D smooth readlog
+OBJCG    = $(SRCCG:%.c=%.o)
+
+scatters : $(OBJCG)
+	$(CC) $(OPTC) $(LDFLAGS) $(CFLAGS) -o $@ $(OBJCG) $(LIBS)
+
+install: makemod makewave extendModel fconv correigen green green3D basop syn2d mat2su ftr1d mutesnap padmodel truncate combine combine_induced reshape_su HomG snap2shot makeR1D pwshift convhomg changevalue extend3D smooth readlog scatters
 	cp makemod $B
 	cp makewave $B
 	cp extendModel $B
@@ -441,10 +455,11 @@ install: makemod makewave extendModel fconv correigen green green3D basop syn2d 
 	cp extend3D $B
 	cp smooth $B
 	cp readlog $B
+	cp scatters $B
 
 clean:
-		rm -f core $(OBJM) makemod $(OBJW) makewave $(OBJE) extendModel $(OBJF) fconv $(OBJG) $(OBJC) correigen green $(OBJG3) green3D $(OBJB) basop $(OBJJ) syn2d $(OBJS) mat2su $(OBJA) ftr1d $(OBJT) mutesnap $(OBJMS) truncate $(OBJTR) padmodel $(OBJPM) combine $(OBJCO) makeR1D $(OBJMR) reshape_su $(OBJRS) combine_induced $(OBJCI) HomG $(OBJHG) snap2shot $(OBJSS) pwshift $(OBJPW) convhomg $(OBJCH) changevalue $(OBJVL) extend3D $(OBJEX) smooth $(OBJSM) readlog $(OBJL)
+		rm -f core $(OBJM) makemod $(OBJW) makewave $(OBJE) extendModel $(OBJF) fconv $(OBJG) $(OBJC) correigen green $(OBJG3) green3D $(OBJB) basop $(OBJJ) syn2d $(OBJS) mat2su $(OBJA) ftr1d $(OBJT) mutesnap $(OBJMS) truncate $(OBJTR) padmodel $(OBJPM) combine $(OBJCO) makeR1D $(OBJMR) reshape_su $(OBJRS) combine_induced $(OBJCI) HomG $(OBJHG) snap2shot $(OBJSS) pwshift $(OBJPW) convhomg $(OBJCH) changevalue $(OBJVL) extend3D $(OBJEX) smooth $(OBJSM) readlog $(OBJL) scatters $(OBJCG)
 	cd zbesh		; $(MAKE) clean
 
 realclean: clean
-		rm -f $B/makemod $B/makewave $B/extendModel $B/fconv $B/correigen $B/green $B/green3D $B/basop $B/syn2d $B/mat2su $B/ftr1d $B/mutesnap $B/padmodel $B/truncate $B/combine $B/combine_induced $B/reshape_su $B/HomG $B/snap2shot $B/makeR1D $B/pwshift $B/convhomg $B/changevalue $B/extend3D $B/smooth
+		rm -f $B/makemod $B/makewave $B/extendModel $B/fconv $B/correigen $B/green $B/green3D $B/basop $B/syn2d $B/mat2su $B/ftr1d $B/mutesnap $B/padmodel $B/truncate $B/combine $B/combine_induced $B/reshape_su $B/HomG $B/snap2shot $B/makeR1D $B/pwshift $B/convhomg $B/changevalue $B/extend3D $B/smooth $B/readlog $B/scatters
